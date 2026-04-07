@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fuel Cost Calculator</title>
+    <meta name="description" content="Calculate your trip fuel cost easily.">
+    <meta name="theme-color" content="#121212">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fuel<span class="highlight">Calc</span></h1>
+            <p>Plan your trip, predict your cost</p>
+        </header>
+
+        <main>
+            <!-- Distance Card -->
+            <section class="card">
+                <h2>1. Trip Details</h2>
+                
+                <div class="input-group">
+                    <label>Route Calculation</label>
+                    <div class="route-inputs">
+                        <input type="text" id="from-location" placeholder="From (e.g., Mumbai)" autocomplete="off">
+                        <input type="text" id="to-location" placeholder="To (e.g., Pune)" autocomplete="off">
+                        <button id="calc-distance-btn" class="btn btn-secondary">Get Distance</button>
+                    </div>
+                    <div id="route-status" class="status-text"></div>
+                </div>
+
+                <div class="divider">OR</div>
+
+                <div class="input-group">
+                    <label for="distance">Total Distance (km)</label>
+                    <input type="number" id="distance" placeholder="e.g., 150" min="0" step="0.1">
+                </div>
+
+                <div class="toggle-group">
+                    <label for="round-trip">Round Trip</label>
+                    <label class="switch">
+                        <input type="checkbox" id="round-trip">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Vehicle Card -->
+            <section class="card">
+                <h2>2. Vehicle & Fuel</h2>
+                
+                <div class="input-group">
+                    <label for="car-select">Select Vehicle</label>
+                    <select id="car-select">
+                        <option value="custom" selected>Custom Mileage</option>
+                        <optgroup label="Maruti Suzuki">
+                            <option value="22">Swift (22 km/l)</option>
+                            <option value="20">Baleno (20 km/l)</option>
+                            <option value="24">Dzire (24 km/l)</option>
+                        </optgroup>
+                        <optgroup label="Tata">
+                            <option value="17">Nexon (17 km/l)</option>
+                            <option value="15">Harrier (15 km/l)</option>
+                        </optgroup>
+                        <optgroup label="Hyundai">
+                            <option value="20">i20 (20 km/l)</option>
+                            <option value="16">Creta (16 km/l)</option>
+                        </optgroup>
+                        <optgroup label="Mahindra">
+                            <option value="15">Thar (15 km/l)</option>
+                            <option value="14">XUV700 (14 km/l)</option>
+                        </optgroup>
+                        <optgroup label="Toyota">
+                            <option value="12">Innova Crysta (12 km/l)</option>
+                        </optgroup>
+                        <optgroup label="Bikes">
+                            <option value="45">Royal Enfield (45 km/l)</option>
+                            <option value="60">Splendor (60 km/l)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="input-group" id="custom-mileage-group">
+                    <label for="mileage">Mileage (km/l)</label>
+                    <input type="number" id="mileage" placeholder="e.g., 18" min="1" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="fuel-price-preset">Fuel Price Preset</label>
+                    <select id="fuel-price-preset">
+                        <option value="custom" selected>Custom Price</option>
+                        <option value="103">Petrol (~₹103/L)</option>
+                        <option value="90">Diesel (~₹90/L)</option>
+                        <option value="75">CNG (~₹75/kg)</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="custom-price-group">
+                    <label for="fuel-price">Fuel Price (₹/L)</label>
+                    <input type="number" id="fuel-price" placeholder="e.g., 100" min="1" step="0.1">
+                </div>
+            </section>
+
+            <!-- Split Cost Card -->
+            <section class="card">
+                <h2>3. Split Cost (Optional)</h2>
+                <div class="input-group">
+                    <label for="split-persons">Number of Persons</label>
+                    <input type="number" id="split-persons" placeholder="e.g., 1" value="1" min="1" step="1">
+                </div>
+            </section>
+
+            <!-- Results Card -->
+            <section class="card result-card">
+                <h2>Summary</h2>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Distance</span>
+                        <span class="value" id="res-distance">0 km</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Mileage</span>
+                        <span class="value" id="res-mileage">0 km/l</span>
+                    </div>
+                    <div class="result-item highlight-item">
+                        <span class="label">Fuel Needed</span>
+                        <span class="value" id="res-fuel">0 L</span>
+                    </div>
+                    <div class="result-item highlight-item">
+                        <span class="label">Total Cost</span>
+                        <span class="value" id="res-total-cost">₹0</span>
+                    </div>
+                </div>
+                <div class="split-result" id="split-result-box" style="display: none;">
+                    <h3>Per Person</h3>
+                    <div class="cost-per-person" id="res-split-cost">₹0</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
